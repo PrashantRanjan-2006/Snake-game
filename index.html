@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Snake Game — Neon Edition</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud" aria-label="Game status">
+      <div class="hud-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>SNAKE <span class="accent">NEON</span></h1>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span id="score-value" class="stat-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">HIGH SCORE</span>
+          <span id="highscore-value" class="stat-value neon-yellow">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">LEVEL</span>
+          <span id="level-value" class="stat-value neon-green">1</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SPEED</span>
+          <span id="speed-value" class="stat-value neon-cyan">10 FPS</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="pause-btn" class="icon-btn" type="button" title="Pause / Resume (P)" aria-label="Pause or Resume">
+          Pause
+        </button>
+        <button id="fullscreen-btn" class="icon-btn" type="button" title="Toggle Fullscreen (F11)" aria-label="Toggle Fullscreen">
+          Fullscreen
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="canvas-frame">
+        <canvas id="game-canvas" width="900" height="600" aria-label="Snake game board"></canvas>
+
+        <!-- Main Menu Overlay -->
+        <section id="menu-overlay" class="overlay active" aria-label="Main Menu">
+          <div class="panel">
+            <p class="eyebrow">UI / UX ENHANCED EDITION</p>
+            <h2 class="neon-title">SNAKE GAME</h2>
+            <p class="subtitle">Classic arcade action with a modern neon grid.</p>
+
+            <div class="menu-highscore">
+              <span>BEST SCORE</span>
+              <strong id="menu-highscore-value">0</strong>
+            </div>
+
+            <div class="button-stack">
+              <button id="start-btn" class="btn btn-primary" type="button">START GAME</button>
+            </div>
+
+            <div class="controls-grid">
+              <div><kbd>Arrows</kbd> / <kbd>WASD</kbd> Move</div>
+              <div><kbd>P</kbd> / <kbd>Space</kbd> Pause</div>
+              <div><kbd>ESC</kbd> Main Menu</div>
+              <div><kbd>F</kbd> Fullscreen</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section id="pause-overlay" class="overlay" aria-label="Paused">
+          <div class="panel">
+            <h2 class="neon-title cyan">PAUSED</h2>
+            <p class="subtitle">Press <kbd>P</kbd> or <kbd>Space</kbd> to continue</p>
+            <div class="button-stack">
+              <button id="resume-btn" class="btn btn-primary" type="button">RESUME</button>
+              <button id="pause-menu-btn" class="btn btn-secondary" type="button">MAIN MENU</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Over Overlay -->
+        <section id="gameover-overlay" class="overlay" aria-label="Game Over">
+          <div class="panel">
+            <h2 class="neon-title pink">GAME OVER</h2>
+            <p id="new-highscore-badge" class="new-record hidden">NEW HIGH SCORE!</p>
+
+            <div class="gameover-scores">
+              <div class="score-box">
+                <span>FINAL SCORE</span>
+                <strong id="final-score-value">0</strong>
+              </div>
+              <div class="score-box">
+                <span>HIGH SCORE</span>
+                <strong id="final-highscore-value" class="neon-yellow">0</strong>
+              </div>
+            </div>
+
+            <div class="button-stack">
+              <button id="restart-btn" class="btn btn-primary" type="button">PLAY AGAIN</button>
+              <button id="gameover-menu-btn" class="btn btn-secondary" type="button">MAIN MENU</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Mobile / Touch D-Pad -->
+      <div class="touch-controls" aria-label="Touch direction controls">
+        <button class="dpad-btn up" data-dir="UP" type="button" aria-label="Move Up">▲</button>
+        <div class="dpad-row">
+          <button class="dpad-btn left" data-dir="LEFT" type="button" aria-label="Move Left">◀</button>
+          <button class="dpad-btn down" data-dir="DOWN" type="button" aria-label="Move Down">▼</button>
+          <button class="dpad-btn right" data-dir="RIGHT" type="button" aria-label="Move Right">▶</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
