@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d18">
+    <meta name="description" content="Play a neon-styled Snake game in your browser.">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="game-core.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Snake Game home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>NEON<span class="brand-accent">SNAKE</span></span>
+        </a>
+        <div class="record" aria-label="Personal best">
+          <span class="record-label">PERSONAL BEST</span>
+          <strong id="high-score">0</strong>
+        </div>
+      </header>
+
+      <section class="game-section" aria-label="Snake game">
+        <div class="game-toolbar">
+          <div class="stat">
+            <span class="stat-label">SCORE</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat stat-level">
+            <span class="stat-label">LEVEL</span>
+            <strong id="level">01</strong>
+          </div>
+          <div class="toolbar-actions">
+            <button class="icon-button" id="pause-button" type="button" aria-label="Pause game" title="Pause (P)" disabled>
+              <span aria-hidden="true">Ⅱ</span>
+            </button>
+            <button class="icon-button" id="fullscreen-button" type="button" aria-label="Enter fullscreen" title="Fullscreen (F)">
+              <span aria-hidden="true">⛶</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="game-stage" id="game-stage">
+          <canvas id="game-board" width="1200" height="800" aria-label="Snake game board" role="img"></canvas>
+          <div class="overlay" id="overlay">
+            <section class="overlay-card" id="menu-panel" aria-labelledby="game-title">
+              <div class="eyebrow"><span class="status-dot"></span> ARCADE CLASSIC · REIMAGINED</div>
+              <h1 id="game-title">SNAKE<span> GAME</span></h1>
+              <p class="panel-copy">Eat, grow, and see how long you can survive.</p>
+              <button class="primary-button" id="start-button" type="button">Start game <span aria-hidden="true">→</span></button>
+              <p class="key-hint">Use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrow keys</p>
+            </section>
+
+            <section class="overlay-card compact-card" id="pause-panel" aria-labelledby="pause-title" hidden>
+              <div class="eyebrow"><span class="status-dot paused-dot"></span> TAKE YOUR TIME</div>
+              <h2 id="pause-title">PAUSED</h2>
+              <p class="panel-copy">Your next move can wait.</p>
+              <button class="primary-button" id="resume-button" type="button">Resume game <span aria-hidden="true">→</span></button>
+              <button class="text-button" id="menu-button" type="button">Back to menu</button>
+            </section>
+
+            <section class="overlay-card compact-card" id="game-over-panel" aria-labelledby="game-over-title" hidden>
+              <div class="eyebrow"><span class="status-dot over-dot"></span> RUN COMPLETE</div>
+              <h2 id="game-over-title">GAME OVER</h2>
+              <p class="panel-copy">Final score <strong id="final-score">0</strong></p>
+              <button class="primary-button" id="restart-button" type="button">Play again <span aria-hidden="true">↻</span></button>
+              <button class="text-button" id="game-over-menu-button" type="button">Back to menu</button>
+            </section>
+          </div>
+          <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button type="button" data-direction="UP" aria-label="Move up">↑</button>
+          <div class="horizontal-controls">
+            <button type="button" data-direction="LEFT" aria-label="Move left">←</button>
+            <button type="button" data-direction="DOWN" aria-label="Move down">↓</button>
+            <button type="button" data-direction="RIGHT" aria-label="Move right">→</button>
+          </div>
+        </div>
+
+        <footer class="game-footer">
+          <span><span class="footer-dot"></span> CLASSIC MODE</span>
+          <span><kbd>P</kbd> PAUSE <span class="footer-divider">·</span> <kbd>ESC</kbd> MENU</span>
+        </footer>
+      </section>
+      <p class="site-note">Built for the browser. Your best score stays on this device.</p>
+    </main>
+  </body>
+</html>

@@ -32,6 +32,16 @@ Snake-game/
 
 > Note: The repository folder is currently named `phthon games`, so commands in this README use that exact path.
 
+## Play in a Browser
+
+The repository includes a browser version that can be deployed as a static site:
+
+1. Import this GitHub repository in [Vercel](https://vercel.com/new).
+2. Keep the project root as the **Root Directory** and leave the build command and output directory blank; Vercel serves `index.html` directly.
+3. Deploy. The game supports keyboard, touch buttons, and swipe controls; personal bests are saved in the browser.
+
+The original Python/Pygame desktop game remains available below.
+
 ## Setup
 
 1. Clone the repository:
