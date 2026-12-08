@@ -2,7 +2,7 @@
 
 A modern, arcade-grade Snake Game powered by **Python 3** running directly in the browser via **Pyodide**, paired with an **HTML5 Canvas** renderer, **Web Audio API** sound synthesizer, and a responsive dark-mode UI.
 
-**Live Demo:** [https://snake-game-seven-rho.vercel.app](https://snake-game-seven-rho.vercel.app)
+**Live Demo:** [https://snakegame11-mocha.vercel.app](https://snakegame11-mocha.vercel.app)
 
 ---
 
@@ -95,7 +95,7 @@ python -m unittest discover -s tests -v
 
 ## Deployment
 
-Configured for zero-build static hosting on **Vercel** (`vercel.json`). Pushing to `main` automatically deploys to production at [https://snake-game-seven-rho.vercel.app](https://snake-game-seven-rho.vercel.app), or deploy manually with:
+Configured for zero-build static hosting on **Vercel** (`vercel.json`). Pushing to `main` automatically deploys to production at [https://snakegame11-mocha.vercel.app](https://snakegame11-mocha.vercel.app), or deploy manually with:
 
 ```bash
 vercel deploy --prod
